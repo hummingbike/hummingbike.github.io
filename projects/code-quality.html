@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitLab 코드 품질 자동화 — hummingbike</title>
+<meta name="description" content="CI/CD 없이 Claude Code의 메모리와 훅만으로 굴러가는 코드 품질 게이트.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="../index.html" class="logo">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="gradLogo" x1="0" y1="0" x2="24" y2="24">
+          <stop offset="0" style="stop-color:var(--teal)"/><stop offset="1" style="stop-color:var(--violet)"/>
+        </linearGradient></defs>
+        <path d="M12 2C9 2 7 5 7 8c0 2 1 3.5 2.5 4.5C7 13 5 15 5 18c0 2 1.5 3 3 3s3-1 3-3c0-1.5.5-2.5 1-3 .5.5 1 1.5 1 3 0 2 1.5 3 3 3s3-1 3-3c0-3-2-5-4.5-5.5C17 11.5 18 10 18 8c0-3-2-6-5-6z" fill="url(#gradLogo)"/>
+      </svg>
+      hummingbike
+    </a>
+    <div class="nav-links">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#writing">Writing</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="https://github.com/hummingbike" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</nav>
+
+<header class="detail-hero">
+  <div class="wrap">
+    <a href="../index.html#work" class="back-link">← 모든 프로젝트</a>
+    <span class="eyebrow">DevOps · Developer Tooling</span>
+    <h1>GitLab 코드 품질 자동화 시스템</h1>
+    <p class="lede">Git 훅이나 CI/CD 파이프라인을 추가하지 않고도, Claude Code의 메모리와 훅 시스템만으로 코드 품질을 관찰하는 내부 도구를 만들었습니다.</p>
+
+    <div class="meta-row">
+      <div class="meta-item"><div class="k">Role</div><div class="v">설계 · 구현</div></div>
+      <div class="meta-item"><div class="k">Stack</div><div class="v">Claude Code, CLAUDE.md, settings.json</div></div>
+      <div class="meta-item"><div class="k">Status</div><div class="v">사내 적용</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="tight">
+  <div class="wrap detail-body">
+    <div>
+      <h2>문제</h2>
+      <p>코드 품질 게이트를 만들려면 보통 Git 훅이나 CI/CD 파이프라인을 추가합니다. 하지만 기존 파이프라인에 손을 대는 방식은 도입 장벽이 높고, 팀마다 이미 구성된 CI 환경과 충돌할 위험이 있었습니다. CI/CD를 건드리지 않고도 품질을 관찰할 방법이 필요했습니다.</p>
+
+      <h2>접근</h2>
+      <p>Claude Code가 기본으로 제공하는 네이티브 메모리(<code>CLAUDE.md</code>)와 훅 시스템(<code>settings.json</code>)만으로 품질 지표를 관찰하도록 설계했습니다. Git 훅과 CI/CD는 의도적으로 배제했습니다 — 별도 인프라 없이도 동작해야 어떤 프로젝트에든 가볍게 얹을 수 있기 때문입니다.</p>
+
+      <h2>관찰 지표</h2>
+      <ul>
+        <li><strong>순환 복잡도</strong> — 함수/모듈 단위 복잡도 추적</li>
+        <li><strong>커밋 빈도·크기</strong> — 지나치게 크거나 뜸한 커밋 패턴 감지</li>
+        <li><strong>PR/MR 크기</strong> — 리뷰하기 어려운 대형 변경 감지</li>
+        <li><strong>머지 빈도</strong> — 병합 주기의 이상 패턴 파악</li>
+      </ul>
+
+      <div class="callout">CI/CD를 배제한 것은 성능이나 기능의 문제가 아니라 채택 장벽의 문제였습니다. 팀의 기존 파이프라인을 건드리지 않아야 실제로 써보게 만들 수 있다고 판단했습니다.</div>
+
+      <h2>결과</h2>
+      <p>별도 인프라 구축 없이 Claude Code 설정 파일만으로 동작하는 가벼운 품질 관찰 시스템을 완성했습니다. 기존 CI/CD 파이프라인과 독립적으로 동작하기 때문에 다른 프로젝트에도 설정 파일만 복사해 빠르게 적용할 수 있습니다.</p>
+    </div>
+
+    <aside class="side-panel">
+      <div class="side-block">
+        <h4>Metrics</h4>
+        <div class="chip-row">
+          <span class="chip">순환 복잡도</span><span class="chip">커밋 크기</span><span class="chip">PR/MR 크기</span><span class="chip">머지 빈도</span>
+        </div>
+      </div>
+      <div class="side-block">
+        <h4>의도적으로 배제한 것</h4>
+        <p style="font-size:13.5px; color:var(--ink-soft); margin:0;">Git 훅, CI/CD 파이프라인 — 도입 장벽을 낮추기 위한 선택입니다.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <a href="p2v-migration.html" class="next-project">
+      <div>
+        <div class="k">다음 프로젝트</div>
+        <h3>P2V 마이그레이션 파이프라인</h3>
+      </div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+    <span>© 2026 hummingbike. Built by Han.</span>
+    <div class="foot-links">
+      <a href="https://github.com/hummingbike" target="_blank" rel="noopener">GitHub</a>
+      <a href="../index.html#work">Work</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
