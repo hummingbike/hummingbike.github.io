@@ -317,6 +317,29 @@ section.tight { padding: 56px 0; }
 .domain-item h4 { font-size: 15px; margin-bottom: 4px; }
 .domain-item p { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
 
+.about-principles {
+  margin-top: 44px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px;
+}
+
+.principle .pnum {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 0.06em;
+}
+
+.principle h4 { font-size: 15.5px; margin: 10px 0 8px; }
+.principle p { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
+
 /* ---------- project cards ---------- */
 .project-grid {
   display: grid;
@@ -573,6 +596,7 @@ footer a:hover { color: var(--ink); }
   .hero-mark { justify-self: center; max-width: 220px; order: -1; }
   .stat-strip { grid-template-columns: repeat(2, 1fr); row-gap: 22px; }
   .about-grid { grid-template-columns: 1fr; gap: 30px; }
+  .about-principles { grid-template-columns: repeat(2, 1fr); gap: 24px 20px; }
   .project-grid { grid-template-columns: 1fr; }
   .project-card.span-2 { grid-column: span 1; }
   .repo-row { grid-template-columns: 1fr; gap: 6px; }
