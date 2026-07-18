@@ -33,6 +33,37 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
+/* ---------- i18n language toggle ---------- */
+/* Default (no data-lang yet) shows Korean, hides English to avoid a flash. */
+.lang-en { display: none; }
+[data-lang="en"] .lang-en { display: revert; }
+[data-lang="en"] .lang-ko { display: none; }
+
+.lang-toggle {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+}
+.lang-toggle span {
+  padding: 7px 11px;
+  cursor: pointer;
+  color: var(--ink-soft);
+  transition: background 0.15s ease, color 0.15s ease;
+  user-select: none;
+}
+.lang-toggle span:hover { color: var(--ink); }
+[data-lang="ko"] .lang-toggle span[data-lang-btn="ko"],
+[data-lang="en"] .lang-toggle span[data-lang-btn="en"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.nav-end { display: flex; align-items: center; gap: 12px; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

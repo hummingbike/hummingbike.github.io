@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>나혼자만 인테리어 — 그리드 인테리어 시뮬레이터 · hummingbike</title>
-<meta name="description" content="내 방 평면도를 그리드로 나누고 실제 사진으로 칸을 채운 뒤, 가구를 드래그로 재배치하고 AI 추천 배치까지 받아보는 개인용 인테리어 시뮬레이터, 나혼자만 인테리어(ideal-potato).">
+<meta name="description" content="내 방 평면도를 그리드로 나누고 실제 사진으로 칸을 채운 뒤, 가구를 드래그로 재배치하고 AI 추천 배치까지 받아보는 개인용 인테리어 시뮬레이터. A personal interior simulator based on a grid floor plan and real photos.">
 <link rel="canonical" href="https://hummingbike.github.io/projects/interior.html">
 <link rel="stylesheet" href="../css/style.css">
+<script src="../js/i18n.js"></script>
 </head>
 <body>
 
@@ -24,28 +25,33 @@
     <div class="nav-links">
       <a href="../index.html#work">Work</a>
       <a href="../index.html#about">About</a>
-      <a href="../index.html#writing">Writing</a>
+      <a href="../writing.html">Writing</a>
       <a href="../index.html#contact">Contact</a>
     </div>
-    <a class="nav-cta" href="https://github.com/hummingbike" target="_blank" rel="noopener">GitHub ↗</a>
+    <div class="nav-end">
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <span data-lang-btn="ko" role="button" tabindex="0">KO</span><span data-lang-btn="en" role="button" tabindex="0">EN</span>
+      </span>
+      <a class="nav-cta" href="https://github.com/hummingbike" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
   </div>
 </nav>
 
 <header class="detail-hero">
   <div class="wrap">
-    <a href="../index.html#work" class="back-link">← 모든 프로젝트</a>
+    <a href="../index.html#work" class="back-link"><span class="lang-ko">← 모든 프로젝트</span><span class="lang-en">← All projects</span></a>
     <span class="eyebrow">Product · Web App · AI</span>
-    <h1>나혼자만 인테리어 — 내 방 사진으로 하는 가구 재배치</h1>
-    <p class="lede">내 방 평면도를 그리드로 나누고, 각 칸을 실제 사진으로 채운 뒤, 웹에서 가구를 자유롭게 옮겨보고 AI 추천 배치까지 받아보는 개인용 인테리어 시뮬레이터입니다. 3D 모델링이나 실측 없이 "내가 이미 가진 가구"를 그대로 가상에서 재배치하는 데 집중했습니다.</p>
+    <h1><span class="lang-ko">나혼자만 인테리어 — 내 방 사진으로 하는 가구 재배치</span><span class="lang-en">My-Only Interior — rearranging furniture with photos of your own room</span></h1>
+    <p class="lede"><span class="lang-ko">내 방 평면도를 그리드로 나누고, 각 칸을 실제 사진으로 채운 뒤, 웹에서 가구를 자유롭게 옮겨보고 AI 추천 배치까지 받아보는 개인용 인테리어 시뮬레이터입니다. 3D 모델링이나 실측 없이 "내가 이미 가진 가구"를 그대로 가상에서 재배치하는 데 집중했습니다.</span><span class="lang-en">A personal interior simulator: divide your room's floor plan into a grid, fill each cell with real photos, then freely move furniture on the web and even get AI-recommended layouts. It focuses on virtually rearranging "the furniture you already own" — no 3D modeling or manual measuring.</span></p>
 
     <div class="hero-actions" style="margin-top:6px;">
-      <a href="https://github.com/hummingbike/ideal-potato" class="btn btn-primary" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
+      <a href="https://github.com/hummingbike/ideal-potato" class="btn btn-primary" target="_blank" rel="noopener"><span class="lang-ko">GitHub 저장소 ↗</span><span class="lang-en">GitHub repository ↗</span></a>
     </div>
 
     <div class="meta-row">
-      <div class="meta-item"><div class="k">Role</div><div class="v">1인 기획 · 도메인 설계 · 프론트엔드</div></div>
+      <div class="meta-item"><div class="k">Role</div><div class="v"><span class="lang-ko">1인 기획 · 도메인 설계 · 프론트엔드</span><span class="lang-en">Solo planning · domain design · frontend</span></div></div>
       <div class="meta-item"><div class="k">Stack</div><div class="v">Next.js, TypeScript, Supabase</div></div>
-      <div class="meta-item"><div class="k">Status</div><div class="v">Phase 1~4 진행 중</div></div>
+      <div class="meta-item"><div class="k">Status</div><div class="v"><span class="lang-ko">Phase 1~4 진행 중</span><span class="lang-en">Phases 1–4 in progress</span></div></div>
     </div>
   </div>
 </header>
@@ -53,53 +59,53 @@
 <section class="tight">
   <div class="wrap detail-body">
     <div>
-      <h2>문제 — 가구는 옮겨보기 전까지 결과를 알 수 없다</h2>
-      <p>가구 배치를 바꾸고 싶을 때, 실제로 무거운 가구를 옮겨보기 전에는 결과를 가늠하기 어렵습니다. 줄자로 실측해 평면도를 손으로 그리는 과정은 번거롭고, 기존 인테리어 앱은 가구를 직접 모델링하거나 카탈로그에서 구매해야 해서 <strong>"내가 지금 가진 가구"를 그대로 반영하기가 어렵습니다.</strong></p>
-      <p>나혼자만 인테리어는 자취·1인 가구 규모의 방 한두 개를 대상으로, 내 방을 <strong>사진으로 찍은 그대로 가상에서 재배치</strong>해보는 가볍고 개인적인 도구를 목표로 합니다.</p>
+      <h2><span class="lang-ko">문제 — 가구는 옮겨보기 전까지 결과를 알 수 없다</span><span class="lang-en">The problem — you can't know the result until you move the furniture</span></h2>
+      <p><span class="lang-ko">가구 배치를 바꾸고 싶을 때, 실제로 무거운 가구를 옮겨보기 전에는 결과를 가늠하기 어렵습니다. 줄자로 실측해 평면도를 손으로 그리는 과정은 번거롭고, 기존 인테리어 앱은 가구를 직접 모델링하거나 카탈로그에서 구매해야 해서 <strong>"내가 지금 가진 가구"를 그대로 반영하기가 어렵습니다.</strong></span><span class="lang-en">When you want to change a layout, it's hard to gauge the result before actually moving heavy furniture. Measuring with a tape and hand-drawing a plan is tedious, and existing interior apps make you model furniture yourself or buy from a catalog, so it's <strong>hard to reflect "the furniture I have right now."</strong></span></p>
+      <p><span class="lang-ko">나혼자만 인테리어는 자취·1인 가구 규모의 방 한두 개를 대상으로, 내 방을 <strong>사진으로 찍은 그대로 가상에서 재배치</strong>해보는 가볍고 개인적인 도구를 목표로 합니다.</span><span class="lang-en">My-Only Interior targets one or two rooms at the scale of a single-person household, aiming to be a light, personal tool for <strong>rearranging your room virtually, exactly as photographed</strong>.</span></p>
 
-      <h2>핵심 가치 — 내 공간 그대로, 그리드로 단순하게</h2>
+      <h2><span class="lang-ko">핵심 가치 — 내 공간 그대로, 그리드로 단순하게</span><span class="lang-en">Core value — your space as-is, simplified by a grid</span></h2>
       <ul>
-        <li><strong>내 공간 그대로</strong> — 추상적인 3D 모델이 아니라 실제 내 방과 가구 사진을 기반으로 합니다.</li>
-        <li><strong>그리드로 단순화</strong> — 정밀 3D 스캔 대신, 평면도를 격자로 나눠 칸 단위로 다루는 가벼운 접근을 택했습니다.</li>
-        <li><strong>드래그 재배치 + AI 추천</strong> — 직접 옮겨보거나, AI가 동선·공간활용 기준으로 배치안을 제안합니다.</li>
+        <li><span class="lang-ko"><strong>내 공간 그대로</strong> — 추상적인 3D 모델이 아니라 실제 내 방과 가구 사진을 기반으로 합니다.</span><span class="lang-en"><strong>Your space as-is</strong> — based on real photos of your room and furniture, not abstract 3D models.</span></li>
+        <li><span class="lang-ko"><strong>그리드로 단순화</strong> — 정밀 3D 스캔 대신, 평면도를 격자로 나눠 칸 단위로 다루는 가벼운 접근을 택했습니다.</span><span class="lang-en"><strong>Simplified by a grid</strong> — instead of precise 3D scanning, a light approach that splits the plan into a grid and works cell by cell.</span></li>
+        <li><span class="lang-ko"><strong>드래그 재배치 + AI 추천</strong> — 직접 옮겨보거나, AI가 동선·공간활용 기준으로 배치안을 제안합니다.</span><span class="lang-en"><strong>Drag to rearrange + AI suggestions</strong> — move things yourself, or let the AI propose layouts based on flow and space use.</span></li>
       </ul>
 
-      <h2>사용자 플로우 — 평면도에서 추천 배치까지</h2>
+      <h2><span class="lang-ko">사용자 플로우 — 평면도에서 추천 배치까지</span><span class="lang-en">User flow — from floor plan to recommended layout</span></h2>
       <ul>
-        <li><strong>1. 평면도 입력</strong> — 평면도 이미지를 업로드하거나, 가로·세로(또는 벽별 길이) 치수 입력 폼으로 정확한 치수의 외곽선을 생성합니다.</li>
-        <li><strong>2. 그리드 분할</strong> — 가로·세로 칸 수 또는 칸 크기(예: 0.5m 단위)를 지정해 평면도 위에 격자를 만듭니다.</li>
-        <li><strong>3. 칸 채우기</strong> — 각 칸을 탭해 카메라·사진 업로드로 그 위치의 실제 사진(벽·가구·빈 공간)을 등록합니다.</li>
-        <li><strong>4. 가구 식별</strong> — 등록 사진에서 자동 세그멘테이션으로 가구 영역을 인식·추출하고, 2D 탑뷰 아이콘으로 변환합니다.</li>
-        <li><strong>5. 재배치</strong> — 자체 구현한 범용 캔버스 위에서 가구 아이콘을 드래그 앤 드롭으로 옮깁니다. 칸 단위 스냅과 겹침(충돌) 표시를 지원합니다.</li>
-        <li><strong>6. AI 추천 배치</strong> — 현재 가구 목록과 방 크기를 바탕으로 AI가 추천 배치안과 사유("벽 쪽에 배치해 동선을 확보했습니다")를 제시하고, 한 번에 적용·되돌리기가 됩니다.</li>
-        <li><strong>7. 저장·비교</strong> — 배치안을 여러 개 저장해 전후 스냅샷을 나란히 비교합니다.</li>
+        <li><span class="lang-ko"><strong>1. 평면도 입력</strong> — 평면도 이미지를 업로드하거나, 가로·세로(또는 벽별 길이) 치수 입력 폼으로 정확한 치수의 외곽선을 생성합니다.</span><span class="lang-en"><strong>1. Enter the plan</strong> — upload a plan image, or generate an accurately dimensioned outline via a form for width/height (or per-wall lengths).</span></li>
+        <li><span class="lang-ko"><strong>2. 그리드 분할</strong> — 가로·세로 칸 수 또는 칸 크기(예: 0.5m 단위)를 지정해 평면도 위에 격자를 만듭니다.</span><span class="lang-en"><strong>2. Split into a grid</strong> — set the number of cells or a cell size (e.g. 0.5m units) to lay a grid over the plan.</span></li>
+        <li><span class="lang-ko"><strong>3. 칸 채우기</strong> — 각 칸을 탭해 카메라·사진 업로드로 그 위치의 실제 사진(벽·가구·빈 공간)을 등록합니다.</span><span class="lang-en"><strong>3. Fill the cells</strong> — tap each cell and register a real photo of that spot (wall, furniture, empty space) via camera or upload.</span></li>
+        <li><span class="lang-ko"><strong>4. 가구 식별</strong> — 등록 사진에서 자동 세그멘테이션으로 가구 영역을 인식·추출하고, 2D 탑뷰 아이콘으로 변환합니다.</span><span class="lang-en"><strong>4. Identify furniture</strong> — auto-segmentation recognizes and extracts furniture regions from the photos and converts them to 2D top-view icons.</span></li>
+        <li><span class="lang-ko"><strong>5. 재배치</strong> — 자체 구현한 범용 캔버스 위에서 가구 아이콘을 드래그 앤 드롭으로 옮깁니다. 칸 단위 스냅과 겹침(충돌) 표시를 지원합니다.</span><span class="lang-en"><strong>5. Rearrange</strong> — drag and drop furniture icons on a custom general-purpose canvas, with cell-unit snapping and overlap (collision) indicators.</span></li>
+        <li><span class="lang-ko"><strong>6. AI 추천 배치</strong> — 현재 가구 목록과 방 크기를 바탕으로 AI가 추천 배치안과 사유("벽 쪽에 배치해 동선을 확보했습니다")를 제시하고, 한 번에 적용·되돌리기가 됩니다.</span><span class="lang-en"><strong>6. AI-recommended layout</strong> — from the current furniture list and room size, the AI proposes a layout with a rationale ("placed against the wall to keep the walkway clear"), applied or undone in one step.</span></li>
+        <li><span class="lang-ko"><strong>7. 저장·비교</strong> — 배치안을 여러 개 저장해 전후 스냅샷을 나란히 비교합니다.</span><span class="lang-en"><strong>7. Save &amp; compare</strong> — save multiple layouts and compare before/after snapshots side by side.</span></li>
       </ul>
 
-      <div class="callout">이 프로젝트의 판단은 "정밀함보다 가벼움"입니다. 밀리미터 단위 3D 스캔 대신 <strong>격자 칸</strong>이라는 단위를 두면, 실측·모델링 없이도 "이 가구를 저 벽으로 옮기면 동선이 어떻게 바뀌는가"라는 핵심 질문에 충분히 답할 수 있다고 봤습니다.</div>
+      <div class="callout"><span class="lang-ko">이 프로젝트의 판단은 "정밀함보다 가벼움"입니다. 밀리미터 단위 3D 스캔 대신 <strong>격자 칸</strong>이라는 단위를 두면, 실측·모델링 없이도 "이 가구를 저 벽으로 옮기면 동선이 어떻게 바뀌는가"라는 핵심 질문에 충분히 답할 수 있다고 봤습니다.</span><span class="lang-en">This project's call is "lightness over precision." With a <strong>grid cell</strong> as the unit instead of millimeter-level 3D scanning, I judged it could sufficiently answer the key question — "how does the walkway change if I move this furniture to that wall?" — without measuring or modeling.</span></div>
 
-      <h2>구현 현황</h2>
-      <p>단계별로 나눠 개발하고 있습니다.</p>
+      <h2><span class="lang-ko">구현 현황</span><span class="lang-en">Implementation status</span></h2>
+      <p><span class="lang-ko">단계별로 나눠 개발하고 있습니다.</span><span class="lang-en">Development is split into phases.</span></p>
       <ul>
-        <li><strong>Phase 1 (MVP)</strong> — 평면도 업로드·치수 입력, 그리드 설정, 셀별 사진 업로드, 세그멘테이션 아이콘화, 캔버스 드래그 앤 드롭·스냅·충돌 표시, 레이아웃 저장/불러오기.</li>
-        <li><strong>Phase 2 — 가구 인식 고도화</strong> — 세그멘테이션 결과를 박스 드래그로 보정하는 UI, 가구 메타데이터(이름·크기·카테고리) 입력을 구현했습니다. 배경 제거(투명 PNG) 품질 개선이 남아 있습니다.</li>
-        <li><strong>Phase 3 — AI 추천 배치</strong> — 가구 목록과 방 크기로 추천 배치를 생성하는 휴리스틱 v1, 추천 사유 텍스트, 미리보기 → 적용/되돌리기를 구현했습니다.</li>
-        <li><strong>Phase 4 — 다듬기</strong> — 저장된 배치 중 둘을 골라 나란히 비교하는 전/후 스냅샷 뷰를 구현했고, 이미지 내보내기와 PWA/모바일 촬영 흐름 최적화가 다음 과제입니다.</li>
+        <li><span class="lang-ko"><strong>Phase 1 (MVP)</strong> — 평면도 업로드·치수 입력, 그리드 설정, 셀별 사진 업로드, 세그멘테이션 아이콘화, 캔버스 드래그 앤 드롭·스냅·충돌 표시, 레이아웃 저장/불러오기.</span><span class="lang-en"><strong>Phase 1 (MVP)</strong> — plan upload/dimension entry, grid setup, per-cell photo upload, segmentation-to-icon, canvas drag-and-drop/snap/collision, layout save/load.</span></li>
+        <li><span class="lang-ko"><strong>Phase 2 — 가구 인식 고도화</strong> — 세그멘테이션 결과를 박스 드래그로 보정하는 UI, 가구 메타데이터(이름·크기·카테고리) 입력을 구현했습니다. 배경 제거(투명 PNG) 품질 개선이 남아 있습니다.</span><span class="lang-en"><strong>Phase 2 — better furniture recognition</strong> — implemented a UI to correct segmentation by dragging a box, plus furniture metadata (name, size, category). Background-removal (transparent PNG) quality improvement remains.</span></li>
+        <li><span class="lang-ko"><strong>Phase 3 — AI 추천 배치</strong> — 가구 목록과 방 크기로 추천 배치를 생성하는 휴리스틱 v1, 추천 사유 텍스트, 미리보기 → 적용/되돌리기를 구현했습니다.</span><span class="lang-en"><strong>Phase 3 — AI-recommended layouts</strong> — implemented a heuristic v1 that generates layouts from the furniture list and room size, rationale text, and preview → apply/undo.</span></li>
+        <li><span class="lang-ko"><strong>Phase 4 — 다듬기</strong> — 저장된 배치 중 둘을 골라 나란히 비교하는 전/후 스냅샷 뷰를 구현했고, 이미지 내보내기와 PWA/모바일 촬영 흐름 최적화가 다음 과제입니다.</span><span class="lang-en"><strong>Phase 4 — polish</strong> — implemented a before/after snapshot view comparing two saved layouts; image export and PWA/mobile capture-flow optimization are next.</span></li>
       </ul>
 
-      <h2>설계에서 신경 쓴 것</h2>
-      <p>도메인 로직을 UI에서 분리해 <code>domain/</code>(그리드·셀·레이아웃·가구 추출·추천)과 <code>ports/</code>(저장소·오브젝트 스토리지·세그멘테이션·추천의 인터페이스)로 나눴습니다. 덕분에 세그멘테이션이나 추천 엔진의 구현체를 바꿔 끼우기 쉽습니다. 특히 <strong>그리드·드래그앤드롭 캔버스는 이 프로젝트 전용 코드에 묶이지 않도록 범용 API로 설계</strong>해 다른 프로젝트에서도 재사용할 수 있게 했습니다. 사진·가구 데이터는 개인 소유 공간이므로 비공개 저장이 기본이며, 드래그·스냅 인터랙션은 입력 지연 없이 즉각 반응하도록 했습니다.</p>
+      <h2><span class="lang-ko">설계에서 신경 쓴 것</span><span class="lang-en">What I cared about in the design</span></h2>
+      <p><span class="lang-ko">도메인 로직을 UI에서 분리해 <code>domain/</code>(그리드·셀·레이아웃·가구 추출·추천)과 <code>ports/</code>(저장소·오브젝트 스토리지·세그멘테이션·추천의 인터페이스)로 나눴습니다. 덕분에 세그멘테이션이나 추천 엔진의 구현체를 바꿔 끼우기 쉽습니다. 특히 <strong>그리드·드래그앤드롭 캔버스는 이 프로젝트 전용 코드에 묶이지 않도록 범용 API로 설계</strong>해 다른 프로젝트에서도 재사용할 수 있게 했습니다. 사진·가구 데이터는 개인 소유 공간이므로 비공개 저장이 기본이며, 드래그·스냅 인터랙션은 입력 지연 없이 즉각 반응하도록 했습니다.</span><span class="lang-en">Domain logic is separated from the UI into <code>domain/</code> (grid, cell, layout, furniture extraction, recommendation) and <code>ports/</code> (interfaces for repository, object storage, segmentation, recommendation), making it easy to swap the segmentation or recommendation implementations. In particular, the <strong>grid and drag-and-drop canvas are designed as a general-purpose API</strong>, not tied to this project's code, so they're reusable elsewhere. Since photo and furniture data belong to a private space, private storage is the default, and drag/snap interactions respond instantly with no input lag.</span></p>
     </div>
 
     <aside class="side-panel">
       <div class="side-block">
-        <h4>저장소</h4>
-        <p style="font-size:13.5px; color:var(--ink-soft); margin:0 0 12px;">모노레포(<code>apps/web</code>) 구조의 Next.js 웹앱입니다.</p>
-        <a href="https://github.com/hummingbike/ideal-potato" class="btn btn-primary" target="_blank" rel="noopener" style="width:100%; justify-content:center;">GitHub에서 보기 ↗</a>
+        <h4><span class="lang-ko">저장소</span><span class="lang-en">Repository</span></h4>
+        <p style="font-size:13.5px; color:var(--ink-soft); margin:0 0 12px;"><span class="lang-ko">모노레포(<code>apps/web</code>) 구조의 Next.js 웹앱입니다.</span><span class="lang-en">A Next.js web app in a monorepo (<code>apps/web</code>) structure.</span></p>
+        <a href="https://github.com/hummingbike/ideal-potato" class="btn btn-primary" target="_blank" rel="noopener" style="width:100%; justify-content:center;"><span class="lang-ko">GitHub에서 보기 ↗</span><span class="lang-en">View on GitHub ↗</span></a>
       </div>
       <div class="side-block">
-        <h4>핵심 기능</h4>
+        <h4><span class="lang-ko">핵심 기능</span><span class="lang-en">Key features</span></h4>
         <div class="chip-row">
-          <span class="chip">그리드 평면도</span><span class="chip">셀 사진 등록</span><span class="chip">가구 세그멘테이션</span><span class="chip">드래그 재배치</span><span class="chip">AI 추천 배치</span>
+          <span class="chip">Grid plan</span><span class="chip">Cell photos</span><span class="chip">Segmentation</span><span class="chip">Drag rearrange</span><span class="chip">AI layout</span>
         </div>
       </div>
       <div class="side-block">
@@ -109,8 +115,8 @@
         </div>
       </div>
       <div class="side-block">
-        <h4>대상</h4>
-        <p style="font-size:13.5px; color:var(--ink-soft); margin:0;">방 1~2개 규모의 자취·1인 가구. 개인용 비공개 저장이 기본입니다.</p>
+        <h4><span class="lang-ko">대상</span><span class="lang-en">Target</span></h4>
+        <p style="font-size:13.5px; color:var(--ink-soft); margin:0;"><span class="lang-ko">방 1~2개 규모의 자취·1인 가구. 개인용 비공개 저장이 기본입니다.</span><span class="lang-en">Single-person households with 1–2 rooms. Private personal storage by default.</span></p>
       </div>
     </aside>
   </div>
@@ -120,8 +126,8 @@
   <div class="wrap">
     <a href="p2v-migration.html" class="next-project">
       <div>
-        <div class="k">다음 프로젝트</div>
-        <h3>P2V 마이그레이션 파이프라인</h3>
+        <div class="k"><span class="lang-ko">다음 프로젝트</span><span class="lang-en">Next project</span></div>
+        <h3><span class="lang-ko">P2V 마이그레이션 파이프라인</span><span class="lang-en">P2V Migration Pipeline</span></h3>
       </div>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
@@ -134,7 +140,7 @@
     <div class="foot-links">
       <a href="https://github.com/hummingbike" target="_blank" rel="noopener">GitHub</a>
       <a href="../index.html#work">Work</a>
-      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../privacy.html"><span class="lang-ko">개인정보처리방침</span><span class="lang-en">Privacy Policy</span></a>
       <a href="mailto:h9379203@gmail.com">Contact</a>
     </div>
   </div>

@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LLM Wiki — hummingbike</title>
-<meta name="description" content="Second Brain 이론과 Obsidian, Claude를 결합한 5단계 에이전트 파이프라인 기반 팀 지식 위키.">
+<title>LLM Wiki — Second Brain × Obsidian × Claude · hummingbike</title>
+<meta name="description" content="Second Brain 이론과 Obsidian, Claude를 결합한 5단계 에이전트 파이프라인 기반 팀 지식 위키. A team knowledge wiki driven by a 5-stage agent pipeline.">
+<link rel="canonical" href="https://hummingbike.github.io/projects/llm-wiki.html">
 <link rel="stylesheet" href="../css/style.css">
+<script src="../js/i18n.js"></script>
 </head>
 <body>
 
@@ -23,24 +25,29 @@
     <div class="nav-links">
       <a href="../index.html#work">Work</a>
       <a href="../index.html#about">About</a>
-      <a href="../index.html#writing">Writing</a>
+      <a href="../writing.html">Writing</a>
       <a href="../index.html#contact">Contact</a>
     </div>
-    <a class="nav-cta" href="https://github.com/hummingbike" target="_blank" rel="noopener">GitHub ↗</a>
+    <div class="nav-end">
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <span data-lang-btn="ko" role="button" tabindex="0">KO</span><span data-lang-btn="en" role="button" tabindex="0">EN</span>
+      </span>
+      <a class="nav-cta" href="https://github.com/hummingbike" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
   </div>
 </nav>
 
 <header class="detail-hero">
   <div class="wrap">
-    <a href="../index.html#work" class="back-link">← 모든 프로젝트</a>
+    <a href="../index.html#work" class="back-link"><span class="lang-ko">← 모든 프로젝트</span><span class="lang-en">← All projects</span></a>
     <span class="eyebrow">AI Engineering · Agent Pipeline</span>
     <h1>LLM Wiki — Second Brain × Obsidian × Claude</h1>
-    <p class="lede">Second Brain 이론과 Obsidian, Claude를 결합해 팀 지식이 스스로 정리되는 위키 시스템을 만들었습니다. 사람이 손대지 않아도 문서가 수집되고, 중복이 걸러지고, 요약·링크되는 5단계 에이전트 파이프라인이 핵심입니다.</p>
+    <p class="lede"><span class="lang-ko">Second Brain 이론과 Obsidian, Claude를 결합해 팀 지식이 스스로 정리되는 위키 시스템을 만들었습니다. 사람이 손대지 않아도 문서가 수집되고, 중복이 걸러지고, 요약·링크되는 5단계 에이전트 파이프라인이 핵심입니다.</span><span class="lang-en">Combining the Second Brain method with Obsidian and Claude, I built a wiki where team knowledge organizes itself. The core is a 5-stage agent pipeline that collects documents, filters duplicates, and summarizes and links them — with no manual upkeep.</span></p>
 
     <div class="meta-row">
-      <div class="meta-item"><div class="k">Role</div><div class="v">파이프라인 설계 · 평가 체계 구축</div></div>
+      <div class="meta-item"><div class="k">Role</div><div class="v"><span class="lang-ko">파이프라인 설계 · 평가 체계 구축</span><span class="lang-en">Pipeline design · evaluation system</span></div></div>
       <div class="meta-item"><div class="k">Stack</div><div class="v">Claude, Obsidian, TF-IDF</div></div>
-      <div class="meta-item"><div class="k">Status</div><div class="v">Digital Badge Level 3 제출작</div></div>
+      <div class="meta-item"><div class="k">Status</div><div class="v"><span class="lang-ko">Digital Badge Level 3 제출작</span><span class="lang-en">Digital Badge Level 3 submission</span></div></div>
     </div>
   </div>
 </header>
@@ -48,29 +55,29 @@
 <section class="tight">
   <div class="wrap detail-body">
     <div>
-      <h2>문제</h2>
-      <p>팀에서 쌓이는 문서와 지식은 시간이 지날수록 흩어지고 중복됩니다. Second Brain 방법론처럼 "일단 모으고 나중에 정리한다" 식으로는 결국 아무도 정리하지 않는 문서 더미가 됩니다. 사람이 매번 정리하지 않아도 지식이 스스로 구조화되는 시스템이 필요했습니다.</p>
+      <h2><span class="lang-ko">문제</span><span class="lang-en">The problem</span></h2>
+      <p><span class="lang-ko">팀에서 쌓이는 문서와 지식은 시간이 지날수록 흩어지고 중복됩니다. Second Brain 방법론처럼 "일단 모으고 나중에 정리한다" 식으로는 결국 아무도 정리하지 않는 문서 더미가 됩니다. 사람이 매번 정리하지 않아도 지식이 스스로 구조화되는 시스템이 필요했습니다.</span><span class="lang-en">The documents and knowledge a team accumulates scatter and duplicate over time. A "collect now, organize later" approach — as in the Second Brain method — ends up as a pile nobody ever organizes. I needed a system where knowledge structures itself without someone tidying it up each time.</span></p>
 
-      <h2>접근 — 5단계 에이전트 파이프라인</h2>
-      <p>수집부터 병합까지 전체 과정을 5단계로 나누고, 각 단계를 독립된 에이전트가 처리하도록 설계했습니다.</p>
+      <h2><span class="lang-ko">접근 — 5단계 에이전트 파이프라인</span><span class="lang-en">Approach — a 5-stage agent pipeline</span></h2>
+      <p><span class="lang-ko">수집부터 병합까지 전체 과정을 5단계로 나누고, 각 단계를 독립된 에이전트가 처리하도록 설계했습니다.</span><span class="lang-en">The whole process from collection to merge is split into five stages, each handled by an independent agent.</span></p>
       <ul>
-        <li><strong>Ingest</strong> — 원본 문서와 노트를 수집</li>
-        <li><strong>Dedup</strong> — TF-IDF 기반 유사도 계산으로 중복 문서 탐지</li>
-        <li><strong>Summarize / Link</strong> — 문서를 요약하고 관련 노트끼리 연결</li>
-        <li><strong>QA / Eval</strong> — Golden QA 셋으로 결과 품질 검증</li>
-        <li><strong>PR / Merge</strong> — 검증을 통과한 결과만 위키에 병합</li>
+        <li><span class="lang-ko"><strong>Ingest</strong> — 원본 문서와 노트를 수집</span><span class="lang-en"><strong>Ingest</strong> — collect source documents and notes</span></li>
+        <li><span class="lang-ko"><strong>Dedup</strong> — TF-IDF 기반 유사도 계산으로 중복 문서 탐지</span><span class="lang-en"><strong>Dedup</strong> — detect duplicates via TF-IDF similarity</span></li>
+        <li><span class="lang-ko"><strong>Summarize / Link</strong> — 문서를 요약하고 관련 노트끼리 연결</span><span class="lang-en"><strong>Summarize / Link</strong> — summarize documents and link related notes</span></li>
+        <li><span class="lang-ko"><strong>QA / Eval</strong> — Golden QA 셋으로 결과 품질 검증</span><span class="lang-en"><strong>QA / Eval</strong> — verify result quality with a Golden QA set</span></li>
+        <li><span class="lang-ko"><strong>PR / Merge</strong> — 검증을 통과한 결과만 위키에 병합</span><span class="lang-en"><strong>PR / Merge</strong> — merge only verified results into the wiki</span></li>
       </ul>
 
-      <div class="callout">TF-IDF 기반 중복 제거는 임베딩 기반 방식보다 가볍지만, 실제 문서 집합에서는 충분히 실용적인 정확도를 보여줬습니다. 무거운 방식보다 "충분히 좋은" 방식을 먼저 검증하는 순서가 중요했습니다.</div>
+      <div class="callout"><span class="lang-ko">TF-IDF 기반 중복 제거는 임베딩 기반 방식보다 가볍지만, 실제 문서 집합에서는 충분히 실용적인 정확도를 보여줬습니다. 무거운 방식보다 "충분히 좋은" 방식을 먼저 검증하는 순서가 중요했습니다.</span><span class="lang-en">TF-IDF deduplication is lighter than embedding-based methods, yet on real document sets it showed plenty of practical accuracy. Validating the "good enough" approach before the heavier one was the right order.</span></div>
 
-      <h2>평가 체계</h2>
-      <p>파이프라인이 실제로 신뢰할 수 있는 결과를 내는지 확인하기 위해 Golden QA 평가셋을 별도로 구축했습니다. 새 버전의 파이프라인을 배포하기 전에 이 평가셋으로 회귀 여부를 확인하는 것을 원칙으로 삼았습니다.</p>
+      <h2><span class="lang-ko">평가 체계</span><span class="lang-en">Evaluation system</span></h2>
+      <p><span class="lang-ko">파이프라인이 실제로 신뢰할 수 있는 결과를 내는지 확인하기 위해 Golden QA 평가셋을 별도로 구축했습니다. 새 버전의 파이프라인을 배포하기 전에 이 평가셋으로 회귀 여부를 확인하는 것을 원칙으로 삼았습니다.</span><span class="lang-en">To check that the pipeline actually produces trustworthy results, I built a separate Golden QA evaluation set, making it a rule to check for regressions against it before shipping any new pipeline version.</span></p>
 
-      <h2>실패와 개선 사례</h2>
-      <p>평가 과정에서 나온 실패 케이스와 개선 사례를 그대로 문서화해서 남겼습니다. 어떤 요약이 원문의 맥락을 놓쳤는지, 어떤 중복 판정이 잘못됐는지를 기록해두면 다음 버전을 만들 때 같은 실수를 반복하지 않을 수 있습니다. 이 문서화 과정 자체가 평가자 피드백에 대응하는 근거 자료가 됐습니다.</p>
+      <h2><span class="lang-ko">실패와 개선 사례</span><span class="lang-en">Failures and improvements</span></h2>
+      <p><span class="lang-ko">평가 과정에서 나온 실패 케이스와 개선 사례를 그대로 문서화해서 남겼습니다. 어떤 요약이 원문의 맥락을 놓쳤는지, 어떤 중복 판정이 잘못됐는지를 기록해두면 다음 버전을 만들 때 같은 실수를 반복하지 않을 수 있습니다. 이 문서화 과정 자체가 평가자 피드백에 대응하는 근거 자료가 됐습니다.</span><span class="lang-en">I documented the failure cases and improvements from evaluation as-is. Recording which summaries lost the source context and which duplicate judgments were wrong keeps the next version from repeating the same mistakes. That documentation itself became evidence for responding to reviewer feedback.</span></p>
 
-      <h2>결과</h2>
-      <p>단순한 사내 도구로 시작했지만, 다섯 단계 파이프라인과 평가 체계를 갖추면서 하나의 AI Engineering 쇼케이스로 확장됐습니다. 이 프로젝트는 Digital Badge Level 3 지원의 근거 프로젝트로도 사용됐습니다.</p>
+      <h2><span class="lang-ko">결과</span><span class="lang-en">Result</span></h2>
+      <p><span class="lang-ko">단순한 사내 도구로 시작했지만, 다섯 단계 파이프라인과 평가 체계를 갖추면서 하나의 AI Engineering 쇼케이스로 확장됐습니다. 이 프로젝트는 Digital Badge Level 3 지원의 근거 프로젝트로도 사용됐습니다.</span><span class="lang-en">It began as a simple internal tool, but with the five-stage pipeline and evaluation system it grew into an AI-engineering showcase. This project also served as the evidence project for a Digital Badge Level 3 application.</span></p>
     </div>
 
     <aside class="side-panel">
@@ -94,8 +101,8 @@
   <div class="wrap">
     <a href="brushmate.html" class="next-project">
       <div>
-        <div class="k">다음 프로젝트</div>
-        <h3>브러쉬메이트 — 웹캠 AR 양치 코치</h3>
+        <div class="k"><span class="lang-ko">다음 프로젝트</span><span class="lang-en">Next project</span></div>
+        <h3><span class="lang-ko">브러쉬메이트 — 웹캠 AR 양치 코치</span><span class="lang-en">BrushMate — Webcam AR Brushing Coach</span></h3>
       </div>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
@@ -108,7 +115,7 @@
     <div class="foot-links">
       <a href="https://github.com/hummingbike" target="_blank" rel="noopener">GitHub</a>
       <a href="../index.html#work">Work</a>
-      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../privacy.html"><span class="lang-ko">개인정보처리방침</span><span class="lang-en">Privacy Policy</span></a>
       <a href="mailto:h9379203@gmail.com">Contact</a>
     </div>
   </div>

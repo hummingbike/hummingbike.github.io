@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>P2V 마이그레이션 파이프라인 — hummingbike</title>
-<meta name="description" content="물리 서버를 KVM 가상 환경으로 옮기는 변환 파이프라인. NBD export, 병렬 변환, virtio 드라이버 주입.">
+<title>P2V 마이그레이션 파이프라인 · hummingbike</title>
+<meta name="description" content="물리 서버를 KVM 가상 환경으로 옮기는 변환 파이프라인. NBD export와 병렬 변환, virtio 드라이버 주입까지. A pipeline that migrates physical servers to KVM.">
+<link rel="canonical" href="https://hummingbike.github.io/projects/p2v-migration.html">
 <link rel="stylesheet" href="../css/style.css">
+<script src="../js/i18n.js"></script>
 </head>
 <body>
 
@@ -23,24 +25,29 @@
     <div class="nav-links">
       <a href="../index.html#work">Work</a>
       <a href="../index.html#about">About</a>
-      <a href="../index.html#writing">Writing</a>
+      <a href="../writing.html">Writing</a>
       <a href="../index.html#contact">Contact</a>
     </div>
-    <a class="nav-cta" href="https://github.com/hummingbike" target="_blank" rel="noopener">GitHub ↗</a>
+    <div class="nav-end">
+      <span class="lang-toggle" role="group" aria-label="Language">
+        <span data-lang-btn="ko" role="button" tabindex="0">KO</span><span data-lang-btn="en" role="button" tabindex="0">EN</span>
+      </span>
+      <a class="nav-cta" href="https://github.com/hummingbike" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
   </div>
 </nav>
 
 <header class="detail-hero">
   <div class="wrap">
-    <a href="../index.html#work" class="back-link">← 모든 프로젝트</a>
+    <a href="../index.html#work" class="back-link"><span class="lang-ko">← 모든 프로젝트</span><span class="lang-en">← All projects</span></a>
     <span class="eyebrow">Infrastructure · Virtualization</span>
-    <h1>P2V 마이그레이션 파이프라인</h1>
-    <p class="lede">물리 서버(P)를 KVM 기반 가상 환경(V)으로 옮기는 변환 파이프라인입니다. 다운타임을 최소화하면서 대용량 디스크를 안전하게 옮기는 것이 핵심 과제였습니다.</p>
+    <h1><span class="lang-ko">P2V 마이그레이션 파이프라인</span><span class="lang-en">P2V Migration Pipeline</span></h1>
+    <p class="lede"><span class="lang-ko">물리 서버(P)를 KVM 기반 가상 환경(V)으로 옮기는 변환 파이프라인입니다. 다운타임을 최소화하면서 대용량 디스크를 안전하게 옮기는 것이 핵심 과제였습니다.</span><span class="lang-en">A conversion pipeline that moves physical servers (P) into a KVM-based virtual environment (V). The core challenge was safely migrating large disks while minimizing downtime.</span></p>
 
     <div class="meta-row">
-      <div class="meta-item"><div class="k">Role</div><div class="v">아키텍처 설계 · 구현</div></div>
+      <div class="meta-item"><div class="k">Role</div><div class="v"><span class="lang-ko">아키텍처 설계 · 구현</span><span class="lang-en">Architecture design · implementation</span></div></div>
       <div class="meta-item"><div class="k">Stack</div><div class="v">QEMU-KVM, NBD, virt-v2v</div></div>
-      <div class="meta-item"><div class="k">Status</div><div class="v">운영 환경 적용</div></div>
+      <div class="meta-item"><div class="k">Status</div><div class="v"><span class="lang-ko">운영 환경 적용</span><span class="lang-en">In production use</span></div></div>
     </div>
   </div>
 </header>
@@ -48,27 +55,27 @@
 <section class="tight">
   <div class="wrap detail-body">
     <div>
-      <h2>문제</h2>
-      <p>물리 서버 위에서 돌아가던 Windows/Linux 워크로드를 KVM으로 옮기려면 디스크 전체를 안전하게 변환해야 합니다. 디스크 크기가 크고 대수가 많을수록 변환 시간이 늘어나고, 그만큼 서비스가 멈춰있는 시간도 길어집니다. 여기에 Windows의 Dynamic Disk/LDM 구성이 섞여 있으면 단순 이미지 복사만으로는 부팅 자체가 불가능한 경우도 많았습니다.</p>
+      <h2><span class="lang-ko">문제</span><span class="lang-en">The problem</span></h2>
+      <p><span class="lang-ko">물리 서버 위에서 돌아가던 Windows/Linux 워크로드를 KVM으로 옮기려면 디스크 전체를 안전하게 변환해야 합니다. 디스크 크기가 크고 대수가 많을수록 변환 시간이 늘어나고, 그만큼 서비스가 멈춰있는 시간도 길어집니다. 여기에 Windows의 Dynamic Disk/LDM 구성이 섞여 있으면 단순 이미지 복사만으로는 부팅 자체가 불가능한 경우도 많았습니다.</span><span class="lang-en">Moving Windows/Linux workloads running on physical servers to KVM means safely converting entire disks. The larger and more numerous the disks, the longer conversion takes — and the longer the service stays down. Add Windows Dynamic Disk/LDM configurations, and a simple image copy often couldn't even boot.</span></p>
 
-      <h2>접근</h2>
-      <p>물리 서버의 디스크를 <code>qemu-storage-daemon</code>으로 NBD(Network Block Device)로 export하고, 별도의 리눅스 변환 노드에서 <code>qemu-img convert</code>를 여러 디스크에 대해 병렬로 실행하는 구조를 설계했습니다. 네트워크를 통해 디스크를 그대로 끌어와 변환하기 때문에 원본 서버에 별도 에이전트를 설치하거나 오래 붙잡아둘 필요가 없습니다.</p>
-      <p>드라이버 주입은 <code>virt-v2v-in-place</code>로 처리하되, 부팅 디스크에만 virtio 드라이버를 주입하도록 범위를 제한했습니다. 데이터 디스크까지 건드리면 실패 지점이 늘어나고 변환 시간만 길어지기 때문입니다.</p>
+      <h2><span class="lang-ko">접근</span><span class="lang-en">Approach</span></h2>
+      <p><span class="lang-ko">물리 서버의 디스크를 <code>qemu-storage-daemon</code>으로 NBD(Network Block Device)로 export하고, 별도의 리눅스 변환 노드에서 <code>qemu-img convert</code>를 여러 디스크에 대해 병렬로 실행하는 구조를 설계했습니다. 네트워크를 통해 디스크를 그대로 끌어와 변환하기 때문에 원본 서버에 별도 에이전트를 설치하거나 오래 붙잡아둘 필요가 없습니다.</span><span class="lang-en">I designed the physical server's disks to be exported as NBD (Network Block Device) via <code>qemu-storage-daemon</code>, with a separate Linux conversion node running <code>qemu-img convert</code> in parallel across multiple disks. Because disks are pulled and converted over the network, there's no need to install an agent on the source server or hold it for long.</span></p>
+      <p><span class="lang-ko">드라이버 주입은 <code>virt-v2v-in-place</code>로 처리하되, 부팅 디스크에만 virtio 드라이버를 주입하도록 범위를 제한했습니다. 데이터 디스크까지 건드리면 실패 지점이 늘어나고 변환 시간만 길어지기 때문입니다.</span><span class="lang-en">Driver injection is handled by <code>virt-v2v-in-place</code>, but scoped to inject virtio drivers only into the boot disk. Touching data disks too would add failure points and only lengthen conversion.</span></p>
 
-      <div class="callout">멀티 디스크 서버는 디스크별로 변환을 병렬화하는 것이 전체 마이그레이션 시간을 줄이는 데 가장 효과적이었습니다. 순차 변환 대비 체감 시간이 크게 줄었습니다.</div>
+      <div class="callout"><span class="lang-ko">멀티 디스크 서버는 디스크별로 변환을 병렬화하는 것이 전체 마이그레이션 시간을 줄이는 데 가장 효과적이었습니다. 순차 변환 대비 체감 시간이 크게 줄었습니다.</span><span class="lang-en">For multi-disk servers, parallelizing conversion per disk was the most effective way to cut total migration time — a large, noticeable drop versus sequential conversion.</span></div>
 
-      <h2>세부 검토 사항</h2>
+      <h2><span class="lang-ko">세부 검토 사항</span><span class="lang-en">Detailed considerations</span></h2>
       <ul>
-        <li>Dynamic Disk / LDM(Logical Disk Manager) 구성을 가진 Windows 디스크의 변환 가능 여부와 예외 케이스 정리</li>
-        <li>부팅 디스크와 데이터 디스크를 분리해 드라이버 주입 범위를 최소화</li>
-        <li>qemu-img 내부 동작(클러스터 할당, 스파스 처리)을 분석해 변환 속도에 영향을 주는 지점 파악</li>
+        <li><span class="lang-ko">Dynamic Disk / LDM(Logical Disk Manager) 구성을 가진 Windows 디스크의 변환 가능 여부와 예외 케이스 정리</span><span class="lang-en">Whether Windows disks with Dynamic Disk / LDM (Logical Disk Manager) can be converted, and cataloging the exception cases</span></li>
+        <li><span class="lang-ko">부팅 디스크와 데이터 디스크를 분리해 드라이버 주입 범위를 최소화</span><span class="lang-en">Separating boot and data disks to minimize the driver-injection scope</span></li>
+        <li><span class="lang-ko">qemu-img 내부 동작(클러스터 할당, 스파스 처리)을 분석해 변환 속도에 영향을 주는 지점 파악</span><span class="lang-en">Analyzing qemu-img internals (cluster allocation, sparse handling) to find what affects conversion speed</span></li>
       </ul>
 
-      <h2>io_uring 적용 검토</h2>
-      <p>변환 노드의 I/O 백엔드로 io_uring을 적용할 수 있는지 별도로 검토했습니다. 결론적으로 이 파이프라인에서는 네트워크 대역폭이 지배적인 병목이었고, 로컬 I/O 엔진 자체를 바꾸는 것보다 <code>aio=io_uring</code>과 <code>cache.direct=on</code> 조합을 변환 노드에 적용하는 것이 우선순위 높은 최적화라는 결론을 냈습니다.</p>
+      <h2><span class="lang-ko">io_uring 적용 검토</span><span class="lang-en">Evaluating io_uring</span></h2>
+      <p><span class="lang-ko">변환 노드의 I/O 백엔드로 io_uring을 적용할 수 있는지 별도로 검토했습니다. 결론적으로 이 파이프라인에서는 네트워크 대역폭이 지배적인 병목이었고, 로컬 I/O 엔진 자체를 바꾸는 것보다 <code>aio=io_uring</code>과 <code>cache.direct=on</code> 조합을 변환 노드에 적용하는 것이 우선순위 높은 최적화라는 결론을 냈습니다.</span><span class="lang-en">I separately evaluated whether io_uring could serve as the conversion node's I/O backend. Ultimately, network bandwidth was the dominant bottleneck here, and I concluded that applying the <code>aio=io_uring</code> + <code>cache.direct=on</code> combination on the conversion node was a higher-priority optimization than swapping the local I/O engine itself.</span></p>
 
-      <h2>결과</h2>
-      <p>NBD 기반 export와 병렬 변환, 부팅 디스크 한정 드라이버 주입을 조합한 구조로 물리 서버를 KVM 환경으로 안전하게 옮기는 파이프라인을 완성했습니다. 관련 분석과 설계 과정은 Notion 문서로 정리해 팀 내 재사용이 가능하도록 남겨두었습니다.</p>
+      <h2><span class="lang-ko">결과</span><span class="lang-en">Result</span></h2>
+      <p><span class="lang-ko">NBD 기반 export와 병렬 변환, 부팅 디스크 한정 드라이버 주입을 조합한 구조로 물리 서버를 KVM 환경으로 안전하게 옮기는 파이프라인을 완성했습니다. 관련 분석과 설계 과정은 Notion 문서로 정리해 팀 내 재사용이 가능하도록 남겨두었습니다.</span><span class="lang-en">Combining NBD-based export, parallel conversion, and boot-disk-only driver injection, I completed a pipeline that safely moves physical servers into KVM. The analysis and design process are written up in Notion so the team can reuse them.</span></p>
     </div>
 
     <aside class="side-panel">
@@ -79,8 +86,8 @@
         </div>
       </div>
       <div class="side-block">
-        <h4>핵심 포인트</h4>
-        <p style="font-size:13.5px; color:var(--ink-soft); margin:0;">디스크별 병렬 변환 + 부팅 디스크 한정 드라이버 주입으로 변환 시간과 실패 지점을 동시에 줄였습니다.</p>
+        <h4><span class="lang-ko">핵심 포인트</span><span class="lang-en">Key point</span></h4>
+        <p style="font-size:13.5px; color:var(--ink-soft); margin:0;"><span class="lang-ko">디스크별 병렬 변환 + 부팅 디스크 한정 드라이버 주입으로 변환 시간과 실패 지점을 동시에 줄였습니다.</span><span class="lang-en">Per-disk parallel conversion + boot-disk-only driver injection cut both conversion time and failure points at once.</span></p>
       </div>
     </aside>
   </div>
@@ -90,8 +97,8 @@
   <div class="wrap">
     <a href="code-quality.html" class="next-project">
       <div>
-        <div class="k">다음 프로젝트</div>
-        <h3>GitLab 코드 품질 자동화</h3>
+        <div class="k"><span class="lang-ko">다음 프로젝트</span><span class="lang-en">Next project</span></div>
+        <h3><span class="lang-ko">GitLab 코드 품질 자동화</span><span class="lang-en">GitLab Code-Quality Automation</span></h3>
       </div>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
@@ -104,7 +111,7 @@
     <div class="foot-links">
       <a href="https://github.com/hummingbike" target="_blank" rel="noopener">GitHub</a>
       <a href="../index.html#work">Work</a>
-      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../privacy.html"><span class="lang-ko">개인정보처리방침</span><span class="lang-en">Privacy Policy</span></a>
       <a href="mailto:h9379203@gmail.com">Contact</a>
     </div>
   </div>
