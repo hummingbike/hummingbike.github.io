@@ -51,6 +51,17 @@ body {
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: rgba(108,92,231,0.08);
+  color: var(--ink);
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  word-break: break-word;
+}
+
 .wrap {
   max-width: var(--maxw);
   margin: 0 auto;

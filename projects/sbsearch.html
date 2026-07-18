@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sbsearch — 개빠름 메모검색 · hummingbike</title>
+<meta name="description" content="여러 폴더에 흩어진 텍스트 메모를 SQLite FTS5로 미리 색인해 즉시 찾아주는 CLI 검색 도구, sbsearch. 실시간 인덱싱, 한국어 조사 대응, 외부 전송 없는 로컬 시맨틱 검색을 지원합니다.">
+<link rel="canonical" href="https://hummingbike.github.io/projects/sbsearch.html">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="../index.html" class="logo">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="gradLogo" x1="0" y1="0" x2="24" y2="24">
+          <stop offset="0" style="stop-color:var(--teal)"/><stop offset="1" style="stop-color:var(--violet)"/>
+        </linearGradient></defs>
+        <path d="M12 2C9 2 7 5 7 8c0 2 1 3.5 2.5 4.5C7 13 5 15 5 18c0 2 1.5 3 3 3s3-1 3-3c0-1.5.5-2.5 1-3 .5.5 1 1.5 1 3 0 2 1.5 3 3 3s3-1 3-3c0-3-2-5-4.5-5.5C17 11.5 18 10 18 8c0-3-2-6-5-6z" fill="url(#gradLogo)"/>
+      </svg>
+      hummingbike
+    </a>
+    <div class="nav-links">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#writing">Writing</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="https://github.com/hummingbike" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</nav>
+
+<header class="detail-hero">
+  <div class="wrap">
+    <a href="../index.html#work" class="back-link">← 모든 프로젝트</a>
+    <span class="eyebrow">Developer Tool · CLI · Open Source</span>
+    <h1>sbsearch — 흩어진 메모를 즉시 찾아내는 로컬 검색기</h1>
+    <p class="lede">여러 폴더에 쌓인 <code>.txt / .md / .log</code> 문서를 미리 색인해 두고, 키워드를 넣으면 Everything급 속도로 <strong>파일 내용</strong>을 찾아주는 CLI 도구입니다. 파일이 바뀌면 인덱스가 실시간으로 따라옵니다. "내 메모는 분명 여기 어딘가 있는데"를 없애기 위해 직접 만들었습니다.</p>
+
+    <div class="hero-actions" style="margin-top:6px;">
+      <a href="https://github.com/hummingbike/fictional-octo-robot" class="btn btn-primary" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
+    </div>
+
+    <div class="meta-row">
+      <div class="meta-item"><div class="k">Role</div><div class="v">1인 개발</div></div>
+      <div class="meta-item"><div class="k">Stack</div><div class="v">Python 3.10+, SQLite FTS5</div></div>
+      <div class="meta-item"><div class="k">Platform</div><div class="v">macOS · Linux</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="tight">
+  <div class="wrap detail-body">
+    <div>
+      <h2>문제 — grep은 매번 전체를 다시 읽는다</h2>
+      <p>메모가 여러 폴더에 흩어지면, 내용으로 찾는 방법은 사실상 <code>grep</code>이나 <code>ripgrep</code>으로 매번 전체 파일을 훑는 것뿐입니다. 파일 수가 늘수록 검색은 느려지고, 자주 찾을수록 같은 스캔을 반복합니다. 파일명 검색은 빠른 도구(Everything 등)가 있지만, "본문에 이 단어가 있는 메모"를 그 속도로 찾아주는 가벼운 CLI는 마땅치 않았습니다.</p>
+      <p>sbsearch는 <strong>한 번 색인해 두고, 그 다음부터는 인덱스만 조회</strong>하는 방향으로 이 문제를 풉니다.</p>
+
+      <h2>빠름 — SQLite FTS5 인덱스</h2>
+      <p>전문 검색은 SQLite의 FTS5 전문색인 위에서 동작합니다. 1만 파일 규모의 코퍼스 실측에서 평균 <strong>0.07ms</strong>로, <code>ripgrep</code> 풀스캔 대비 약 <strong>2,650배</strong> 빠른 결과를 냈습니다. 색인이 한 번 만들어지면 검색은 스캔이 아니라 조회이기 때문에, 코퍼스가 커져도 검색 자체의 체감 속도가 유지됩니다.</p>
+
+      <h2>실시간 — 파일이 바뀌면 인덱스도 바뀐다</h2>
+      <p><code>sbsearch watch</code> 데몬이 파일의 생성·수정·삭제·이동을 감지해 1초 이내에 인덱스에 반영합니다. macOS에서는 FSEvents, Linux에서는 inotify를 자동으로 선택합니다. 데몬은 시작할 때 지난 실행 이후의 변경분을 스스로 따라잡기(정합성 복구) 때문에 항상 켜 둘 필요는 없고, 켜 두지 않는다면 <code>sbsearch index</code>를 cron·launchd로 주기 실행해도 됩니다.</p>
+
+      <div class="callout">검색이 빠른 것과 인덱스가 최신인 것은 별개 문제입니다. sbsearch는 감시 데몬이 꺼져 있던 동안의 변경까지 재시작 시 자동으로 복구해, "인덱스가 실제 파일과 어긋나 있는" 상황을 구조적으로 막습니다.</div>
+
+      <h2>한국어 친화 — 조사까지 잡는다</h2>
+      <p>연산자 없이 단어를 입력하면 <strong>접두사 매칭</strong>으로 동작합니다. <code>예산안</code>으로 검색하면 <code>예산안을</code>, <code>예산안이</code>처럼 조사가 붙은 형태도 함께 찾고, <code>log</code>는 <code>logging</code>에 매칭됩니다. 여러 단어는 모두 포함(AND)으로 해석합니다. 물론 따옴표·연산자·와일드카드가 하나라도 들어가면 재작성 없이 FTS5 질의 문법을 그대로 넘겨, 정밀 검색이 필요할 때는 <code>disk AND full</code> 같은 표현을 직접 쓸 수 있습니다.</p>
+
+      <h2>시맨틱 검색(옵션) — 외부 전송 없음</h2>
+      <p>키워드가 정확히 일치하지 않아도 의미가 비슷한 메모를 찾고 싶을 때를 위해, 로컬 임베딩 모델 기반의 시맨틱 검색을 옵션으로 제공합니다. 핵심은 <strong>어떤 것도 외부 API로 보내지 않는다</strong>는 점입니다 — 개인 메모가 기기 밖으로 나가지 않도록, 임베딩 계산까지 로컬에서 끝냅니다.</p>
+
+      <h2>쓰는 흐름</h2>
+      <ul>
+        <li><strong>루트 등록</strong> — <code>sbsearch root add ~/notes</code>로 검색할 폴더를 여러 개 등록합니다.</li>
+        <li><strong>제외 패턴</strong> — <code>sbsearch exclude add "*.tmp.md"</code>처럼 <code>.gitignore</code> 스타일로 색인에서 뺄 것을 지정합니다.</li>
+        <li><strong>색인 &amp; 검색</strong> — <code>sbsearch index</code> 후 <code>sbsearch search "예산안"</code>. <code>--limit</code>으로 결과 수를 조절합니다.</li>
+        <li><strong>실시간 감시</strong> — 터미널 하나에 <code>sbsearch watch</code>를 띄워두면 변경이 바로 반영됩니다.</li>
+      </ul>
+
+      <h2>설계에서 신경 쓴 것</h2>
+      <p>"빠른 검색기"는 많지만, 개인 메모 도구는 <strong>속도·정합성·프라이버시</strong>를 동시에 만족해야 매일 씁니다. sbsearch는 FTS5로 속도를, 감시 데몬의 자기복구로 정합성을, 로컬 전용 처리로 프라이버시를 각각 담당하도록 나눴습니다. 시스템별 파일 감시 API(FSEvents/inotify)를 추상화해 자동 선택하는 것도, 사용자가 플랫폼을 신경 쓰지 않고 쓰게 하려는 같은 맥락입니다.</p>
+    </div>
+
+    <aside class="side-panel">
+      <div class="side-block">
+        <h4>저장소</h4>
+        <p style="font-size:13.5px; color:var(--ink-soft); margin:0 0 12px;"><code>git clone</code> 후 <code>pip install .</code>로 <code>sbsearch</code> 명령이 생깁니다.</p>
+        <a href="https://github.com/hummingbike/fictional-octo-robot" class="btn btn-primary" target="_blank" rel="noopener" style="width:100%; justify-content:center;">GitHub에서 보기 ↗</a>
+      </div>
+      <div class="side-block">
+        <h4>핵심 기능</h4>
+        <div class="chip-row">
+          <span class="chip">FTS5 전문색인</span><span class="chip">실시간 watch</span><span class="chip">한국어 접두사</span><span class="chip">로컬 시맨틱</span>
+        </div>
+      </div>
+      <div class="side-block">
+        <h4>성능 (실측)</h4>
+        <p style="font-size:13.5px; color:var(--ink-soft); margin:0;">1만 파일 코퍼스 평균 0.07ms — ripgrep 풀스캔 대비 약 2,650배.</p>
+      </div>
+      <div class="side-block">
+        <h4>Tech Stack</h4>
+        <div class="chip-row">
+          <span class="chip">Python 3.10+</span><span class="chip">SQLite FTS5</span><span class="chip">FSEvents</span><span class="chip">inotify</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <a href="interior.html" class="next-project">
+      <div>
+        <div class="k">다음 프로젝트</div>
+        <h3>나혼자만 인테리어 — 그리드 인테리어 시뮬레이터</h3>
+      </div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+    <span>© 2026 hummingbike. Built by Han.</span>
+    <div class="foot-links">
+      <a href="https://github.com/hummingbike" target="_blank" rel="noopener">GitHub</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="mailto:h9379203@gmail.com">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
