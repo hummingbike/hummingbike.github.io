@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windows 커널 &amp; 드라이버 개발 시리즈 — hummingbike</title>
+<meta name="description" content="Windows OS 아키텍처부터 WDM·KMDF, 미니필터, WinDbg 디버깅까지 26편으로 정리한 커널·드라이버 개발 기술 연재. hummingbike의 글쓰기 시리즈.">
+<link rel="canonical" href="https://hummingbike.github.io/writing/windows-kernel.html">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="../index.html" class="logo">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="gradLogo" x1="0" y1="0" x2="24" y2="24">
+          <stop offset="0" style="stop-color:var(--teal)"/><stop offset="1" style="stop-color:var(--violet)"/>
+        </linearGradient></defs>
+        <path d="M12 2C9 2 7 5 7 8c0 2 1 3.5 2.5 4.5C7 13 5 15 5 18c0 2 1.5 3 3 3s3-1 3-3c0-1.5.5-2.5 1-3 .5.5 1 1.5 1 3 0 2 1.5 3 3 3s3-1 3-3c0-3-2-5-4.5-5.5C17 11.5 18 10 18 8c0-3-2-6-5-6z" fill="url(#gradLogo)"/>
+      </svg>
+      hummingbike
+    </a>
+    <div class="nav-links">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../writing.html">Writing</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="https://github.com/hummingbike" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</nav>
+
+<header class="detail-hero">
+  <div class="wrap">
+    <a href="../writing.html" class="back-link">← 모든 글</a>
+    <span class="eyebrow">기술 연재 · 완결 26편</span>
+    <h1>Windows 커널 &amp; 드라이버 개발 시리즈</h1>
+    <p class="lede">Windows 운영체제가 안에서 어떻게 돌아가는지를, OS 아키텍처부터 실제 드라이버를 짜고 디버깅하는 데까지 26편으로 정리한 실무 연재입니다. 흩어진 문서와 시행착오를 한 갈래의 학습 경로로 엮는 것을 목표로 했습니다.</p>
+
+    <div class="meta-row">
+      <div class="meta-item"><div class="k">주제</div><div class="v">Windows Kernel · Device Driver</div></div>
+      <div class="meta-item"><div class="k">분량</div><div class="v">전 26편 · 완결</div></div>
+      <div class="meta-item"><div class="k">난이도</div><div class="v">중급 → 심화</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="series-intro">
+      <h2 style="font-size:22px; margin-bottom:14px;">이 시리즈에 대하여</h2>
+      <p>커널 드라이버는 잘못 짜면 시스템 전체를 멈추게 하지만, 그만큼 OS의 가장 낮은 층을 직접 다루는 강력한 영역입니다. 이 연재는 "드라이버 하나를 처음부터 짜서, 커널 디버거로 붙여 들여다볼 수 있게 되기까지"의 과정을 순서대로 밟습니다.</p>
+      <p>아래는 시리즈의 전체 구성입니다. 각 회차의 본문은 순차적으로 이 사이트에 정리해 나갑니다.</p>
+    </div>
+
+    <div class="part-label">Part 1 — 기반: OS 아키텍처</div>
+    <div class="episode-list">
+      <div class="episode"><span class="ep-no">01</span><div><h4>왜 커널을 알아야 하는가</h4><p>유저 모드와 커널 모드의 경계, 그리고 이 시리즈가 다룰 범위와 목표를 정리합니다.</p></div></div>
+      <div class="episode"><span class="ep-no">02</span><div><h4>Windows 아키텍처 개요</h4><p>Executive·커널·HAL의 계층 구조와, 시스템 콜이 유저에서 커널로 넘어가는 흐름.</p></div></div>
+      <div class="episode"><span class="ep-no">03</span><div><h4>프로세스·스레드·핸들</h4><p>커널이 프로세스와 스레드를 어떻게 표현하고, 오브젝트 매니저와 핸들 테이블이 무엇인지.</p></div></div>
+      <div class="episode"><span class="ep-no">04</span><div><h4>가상 메모리와 페이징</h4><p>가상 주소 공간, 페이지드/논페이지드 풀, 커널 코드가 메모리를 다룰 때의 제약.</p></div></div>
+      <div class="episode"><span class="ep-no">05</span><div><h4>인터럽트와 IRQL</h4><p>IRQL 레벨과 그에 따른 동작 규칙 — 커널 프로그래밍에서 가장 자주 발을 헛디디는 지점.</p></div></div>
+    </div>
+
+    <div class="part-label">Part 2 — 드라이버 모델: WDM에서 WDF까지</div>
+    <div class="episode-list">
+      <div class="episode"><span class="ep-no">06</span><div><h4>드라이버 개발 환경 구축</h4><p>WDK·Visual Studio 설정, 테스트 서명, 가상 머신 기반 커널 디버깅 환경 준비.</p></div></div>
+      <div class="episode"><span class="ep-no">07</span><div><h4>WDM의 세계</h4><p>Device Object, Driver Object, 그리고 드라이버가 시스템에 로드되는 생애주기.</p></div></div>
+      <div class="episode"><span class="ep-no">08</span><div><h4>IRP — 요청은 어떻게 흐르는가</h4><p>I/O Request Packet의 구조와 디바이스 스택을 따라 내려가는 요청의 여정.</p></div></div>
+      <div class="episode"><span class="ep-no">09</span><div><h4>디스패치 루틴과 IRP 완료</h4><p>IRP를 처리·완료·전달하는 패턴과, 흔한 리소스 누수·크래시 원인.</p></div></div>
+      <div class="episode"><span class="ep-no">10</span><div><h4>WDF가 등장한 이유</h4><p>WDM의 반복적인 보일러플레이트를 프레임워크가 어떻게 걷어내는가.</p></div></div>
+      <div class="episode"><span class="ep-no">11</span><div><h4>KMDF 기본 구조</h4><p>WDFDRIVER·WDFDEVICE·WDFQUEUE 객체 모델과 첫 KMDF 드라이버.</p></div></div>
+      <div class="episode"><span class="ep-no">12</span><div><h4>KMDF I/O 큐와 콜백</h4><p>요청을 큐잉하고 콜백으로 처리하는 흐름, 동기화 스코프의 선택.</p></div></div>
+      <div class="episode"><span class="ep-no">13</span><div><h4>PnP와 전원 관리</h4><p>플러그 앤 플레이 상태 전이와 전원 상태를 프레임워크가 대신 처리하는 방식.</p></div></div>
+      <div class="episode"><span class="ep-no">14</span><div><h4>UMDF — 유저 모드 드라이버</h4><p>커널이 아닌 유저 모드에서 도는 드라이버 프레임워크의 쓰임새와 한계.</p></div></div>
+    </div>
+
+    <div class="part-label">Part 3 — 심화: 필터와 통신</div>
+    <div class="episode-list">
+      <div class="episode"><span class="ep-no">15</span><div><h4>필터 드라이버 개념</h4><p>기존 디바이스 스택에 끼어들어 요청을 관찰·변형하는 필터의 원리.</p></div></div>
+      <div class="episode"><span class="ep-no">16</span><div><h4>파일 시스템 미니필터 (1)</h4><p>Filter Manager와 미니필터 모델, 등록·언로드와 altitude 개념.</p></div></div>
+      <div class="episode"><span class="ep-no">17</span><div><h4>파일 시스템 미니필터 (2)</h4><p>Pre/Post 오퍼레이션 콜백으로 파일 I/O를 가로채 처리하기.</p></div></div>
+      <div class="episode"><span class="ep-no">18</span><div><h4>커널–유저 통신</h4><p>IOCTL, 공유 이벤트, inverted call 등 두 모드를 잇는 통신 패턴.</p></div></div>
+      <div class="episode"><span class="ep-no">19</span><div><h4>동기화 프리미티브</h4><p>스핀락·뮤텍스·이벤트·룩어사이드 리스트 — 언제 무엇을 쓰는가.</p></div></div>
+      <div class="episode"><span class="ep-no">20</span><div><h4>DMA와 하드웨어 접근</h4><p>물리 하드웨어를 다루는 드라이버가 메모리·인터럽트를 조율하는 방법.</p></div></div>
+    </div>
+
+    <div class="part-label">Part 4 — 디버깅과 마무리</div>
+    <div class="episode-list">
+      <div class="episode"><span class="ep-no">21</span><div><h4>WinDbg 시작하기</h4><p>커널 디버거 연결, 심볼 설정, 기본 명령으로 살아 있는 커널 들여다보기.</p></div></div>
+      <div class="episode"><span class="ep-no">22</span><div><h4>블루스크린 분석</h4><p>BugCheck 코드 읽기와 크래시 덤프에서 원인을 역추적하는 과정.</p></div></div>
+      <div class="episode"><span class="ep-no">23</span><div><h4>Driver Verifier</h4><p>드라이버 결함을 강제로 드러내는 검증 도구의 설정과 해석.</p></div></div>
+      <div class="episode"><span class="ep-no">24</span><div><h4>흔한 버그 패턴</h4><p>IRQL 위반, 풀 누수, 경쟁 조건 — 실무에서 반복되는 실수와 회피법.</p></div></div>
+      <div class="episode"><span class="ep-no">25</span><div><h4>드라이버 서명과 배포</h4><p>테스트 서명부터 정식 서명, 그리고 배포를 위한 요건.</p></div></div>
+      <div class="episode"><span class="ep-no">26</span><div><h4>회고 — 26편을 마치며</h4><p>시리즈 전체를 관통하는 정리와, 더 깊이 파고들 다음 주제들.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <a href="ai-ethics.html" class="next-project">
+      <div>
+        <div class="k">다음 시리즈</div>
+        <h3>AI 윤리 북리뷰 시리즈</h3>
+      </div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+    <span>© 2026 hummingbike. Built by Han.</span>
+    <div class="foot-links">
+      <a href="https://github.com/hummingbike" target="_blank" rel="noopener">GitHub</a>
+      <a href="../writing.html">Writing</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="mailto:h9379203@gmail.com">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

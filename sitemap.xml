@@ -41,6 +41,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://hummingbike.github.io/writing.html</loc>
+    <lastmod>2026-07-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hummingbike.github.io/writing/ai-ethics.html</loc>
+    <lastmod>2026-07-18</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hummingbike.github.io/writing/spacex.html</loc>
+    <lastmod>2026-07-18</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hummingbike.github.io/writing/windows-kernel.html</loc>
+    <lastmod>2026-07-18</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://hummingbike.github.io/privacy.html</loc>
     <lastmod>2026-07-18</lastmod>
     <priority>0.3</priority>

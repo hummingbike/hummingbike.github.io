@@ -447,8 +447,62 @@ section.tight { padding: 56px 0; }
   flex-wrap: wrap;
 }
 
+a.writing-card { transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease; }
+a.writing-card:hover { transform: translateY(-3px); border-color: transparent; box-shadow: 0 12px 30px rgba(20,24,27,0.08); }
+
 .writing-card h4 { font-size: 16px; margin-bottom: 6px; }
 .writing-card p { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
+.writing-card .tag {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  border-radius: 100px;
+  white-space: nowrap;
+  background: var(--gradient-soft);
+}
+
+/* ---------- writing series (episode list) ---------- */
+.series-intro { max-width: 720px; }
+.series-intro p { color: var(--ink-soft); margin: 0 0 16px; }
+
+.episode-list {
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+}
+
+.episode {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 18px;
+  padding: 20px 4px;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.episode .ep-no {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.episode h4 { font-size: 16px; margin-bottom: 5px; }
+.episode p { font-size: 14px; color: var(--ink-soft); margin: 0; }
+
+.part-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--violet);
+  margin: 40px 0 6px;
+}
+.part-label:first-of-type { margin-top: 12px; }
 .writing-card .soon {
   font-family: var(--font-mono);
   font-size: 11.5px;
@@ -597,6 +651,7 @@ footer a:hover { color: var(--ink); }
   .stat-strip { grid-template-columns: repeat(2, 1fr); row-gap: 22px; }
   .about-grid { grid-template-columns: 1fr; gap: 30px; }
   .about-principles { grid-template-columns: repeat(2, 1fr); gap: 24px 20px; }
+  .episode { grid-template-columns: 36px 1fr; gap: 12px; }
   .project-grid { grid-template-columns: 1fr; }
   .project-card.span-2 { grid-column: span 1; }
   .repo-row { grid-template-columns: 1fr; gap: 6px; }
