@@ -51,7 +51,7 @@
     <div class="meta-row">
       <div class="meta-item"><div class="k">Role</div><div class="v"><span class="lang-ko">1인 설계 · 탐지 엔진 · 룰 엔진</span><span class="lang-en">Solo design · detectors · rule engine</span></div></div>
       <div class="meta-item"><div class="k">Stack</div><div class="v">Python 3.10+, C2PA, OCR, Poetry</div></div>
-      <div class="meta-item"><div class="k">License</div><div class="v"><span class="lang-ko">Apache-2.0 · JS/TS SDK 포함</span><span class="lang-en">Apache-2.0 · includes JS/TS SDK</span></div></div>
+      <div class="meta-item"><div class="k">License</div><div class="v"><span class="lang-ko">Apache-2.0 · v0.2.1 · JS/TS SDK 포함</span><span class="lang-en">Apache-2.0 · v0.2.1 · includes JS/TS SDK</span></div></div>
     </div>
   </div>
 </header>
@@ -97,8 +97,19 @@
       <h2><span class="lang-ko">갭 리포트 — 실측으로 뒷받침</span><span class="lang-en">Gap report — backed by measurements</span></h2>
       <p><span class="lang-ko">도구 자체뿐 아니라, 한국에서 쓰이는 AI 이미지 도구 9종의 실제 표시 현황을 조사한 <strong>갭 리포트</strong>를 함께 공개했습니다. 9개 도구의 갭을 분류하고, SNS 업로드 후 표시 생존율이 사실상 0%로 떨어지는 취약성을 실측했으며, R-03에 해당하는 위험을 분석했습니다. 도구의 판정 기준이 현실의 데이터에 근거하고 있음을 보여주는 부분입니다.</span><span class="lang-en">Beyond the tool itself, I published a <strong>gap report</strong> surveying the actual disclosure status of 9 AI image tools used in Korea. It classifies the gaps across those 9 tools, measures the vulnerability where disclosure survival drops to essentially 0% after social-media upload, and analyzes R-03 risk. It shows the tool's judging criteria are grounded in real data.</span></p>
 
+      <h2><span class="lang-ko">SDK를 넘어서 — 호스팅 API·가격 가설·생태계 연결 (W20~W25)</span><span class="lang-en">Beyond the SDK — hosted API, pricing hypothesis, ecosystem hooks (W20–W25)</span></h2>
+      <p><span class="lang-ko">OSS 코어를 공개한 뒤, PRD에 그려둔 "무료 코어 → 유료 호스팅 API" 경로를 실제로 짜보는 확장 작업을 이어갔습니다.</span><span class="lang-en">After open-sourcing the core, I continued building out the "free core → paid hosted API" path already sketched in the PRD.</span></p>
+      <ul>
+        <li><span class="lang-ko"><strong>호스팅 검증 API v0</strong> — FastAPI로 <code>POST /v0/verify</code>, API 키 인증, 사용량 측정을 구현하고 Docker로 패키징했습니다(W20). 아직 상시 운영되는 공개 서비스는 아니고, 지금은 직접 띄워 쓸 수 있는 v0 단계입니다.</span><span class="lang-en"><strong>Hosted verification API v0</strong> — implemented <code>POST /v0/verify</code> on FastAPI with API-key auth and usage metering, packaged as Docker (W20). It's not a persistently running public service yet — currently a v0 you can stand up yourself.</span></li>
+        <li><span class="lang-ko"><strong>사용량 기반 가격 가설</strong> — Free/Pro/Enterprise 티어와 요청 한도를 코드로 정의했습니다(W21). 실제 과금은 아직 붙어 있지 않은, 외부 사용 데이터로 재보정하기 전의 가설값입니다.</span><span class="lang-en"><strong>Usage-based pricing hypothesis</strong> — defined Free/Pro/Enterprise tiers and request limits in code (W21). No real billing is wired up yet — these are hypothesis values, pending recalibration against real usage data.</span></li>
+        <li><span class="lang-ko"><strong>공유 배지/리포트</strong> — 판정 결과를 SVG 배지와 공유 링크로 노출하는 바이럴 훅을 추가했습니다(W22).</span><span class="lang-en"><strong>Shareable badge/report</strong> — added a viral hook that exposes verdicts as an SVG badge and a shareable link (W22).</span></li>
+        <li><span class="lang-ko"><strong>규제 변경 모니터링 자동화</strong> — 과기정통부·NIA·TTA·국가법령정보센터 4개 공지 페이지를 매주 자동으로 비교해 변경을 감지합니다(W24). 코드만이 아니라 실제로 매주 월요일 실행되어 저장소에 상태 커밋이 쌓이는, 살아있는 자동화입니다.</span><span class="lang-en"><strong>Regulation-change monitoring</strong> — automatically diffs four government/standards-body notice pages weekly (MSIT, NIA, TTA, the national law-information center) (W24). It's not just code — it actually runs every Monday, leaving status commits in the repo as evidence it's alive.</span></li>
+        <li><span class="lang-ko"><strong>TTA 표준화 참여 준비</strong> — TC010 컨택 조사와 갭 분석, 제안서 초안까지 마쳤고 제출을 앞두고 있습니다(W19).</span><span class="lang-en"><strong>TTA standardization groundwork</strong> — completed TC010 contact research, a gap analysis, and a draft proposal (W19); submission is still pending.</span></li>
+      </ul>
+      <div class="callout"><span class="lang-ko">2분기 회고에서 스스로 남겨 둔 기록: 산출물은 계획을 초과 달성했지만(검증기 풀 스택, 호스팅 API, PyPI 배포, 규제 모니터링 자동화), GitHub ★·외부 통합·유료 가입 같은 채택 지표는 아직 0입니다. 코드를 공개하는 것과 알리는 것은 다르다는 것, 3분기는 "만들기"보다 "알리기"에 시간을 더 써야 한다는 것을 정직하게 남겨 뒀습니다.</span><span class="lang-en">A note I kept from the Q2 retrospective: the build side over-delivered (full verifier stack, hosted API, PyPI release, regulation monitoring), but adoption metrics — GitHub stars, external integrations, paid signups — are still at zero. Shipping code isn't the same as getting the word out, and I wrote down that Q3 needs to spend more time "telling people" than "building more."</span></div>
+
       <h2><span class="lang-ko">엔지니어링 관점에서 챙긴 것</span><span class="lang-en">What I cared about, engineering-wise</span></h2>
-      <p><span class="lang-ko">탐지 엔진(<code>detectors/</code>), 룰 엔진(<code>rules/</code>), 강건성 하니스(<code>robustness/</code>), 리포트 포맷터(<code>report/</code>)를 모듈로 분리해 새 탐지기나 룰을 독립적으로 추가할 수 있게 설계했습니다. 868개의 단위 테스트로 룰 판정을 회귀 검증하고, Gradio 플레이그라운드로 비개발자도 이미지를 올려 판정을 확인할 수 있게 했습니다. 다만 이 SDK는 판정 <em>보조</em> 도구이며, 최종적인 법적 판단은 전문가의 몫이라는 점을 문서에 명확히 밝혀두었습니다.</span><span class="lang-en">Detectors (<code>detectors/</code>), rule engine (<code>rules/</code>), robustness harness (<code>robustness/</code>), and report formatter (<code>report/</code>) are split into modules so new detectors or rules can be added independently. 868 unit tests regression-check the rule verdicts, and a Gradio playground lets non-developers upload an image and see the verdict. That said, the docs make clear this SDK is a compliance <em>aid</em> and that final legal judgment belongs to a professional.</span></p>
+      <p><span class="lang-ko">탐지 엔진(<code>detectors/</code>), 룰 엔진(<code>rules/</code>), 강건성 하니스(<code>robustness/</code>), 리포트 포맷터(<code>report/</code>)를 모듈로 분리해 새 탐지기나 룰을 독립적으로 추가할 수 있게 설계했습니다. 1,355개+ 단위 테스트로 룰 판정을 회귀 검증하고, Gradio 플레이그라운드로 비개발자도 이미지를 올려 판정을 확인할 수 있게 했습니다. 다만 이 SDK는 판정 <em>보조</em> 도구이며, 최종적인 법적 판단은 전문가의 몫이라는 점을 문서에 명확히 밝혀두었습니다.</span><span class="lang-en">Detectors (<code>detectors/</code>), rule engine (<code>rules/</code>), robustness harness (<code>robustness/</code>), and report formatter (<code>report/</code>) are split into modules so new detectors or rules can be added independently. 1,355+ unit tests regression-check the rule verdicts, and a Gradio playground lets non-developers upload an image and see the verdict. That said, the docs make clear this SDK is a compliance <em>aid</em> and that final legal judgment belongs to a professional.</span></p>
     </div>
 
     <aside class="side-panel">
@@ -117,6 +128,12 @@
         <h4>Tech Stack</h4>
         <div class="chip-row">
           <span class="chip">Python 3.10+</span><span class="chip">Poetry</span><span class="chip">pytest</span><span class="chip">Gradio</span><span class="chip">JS/TS SDK</span>
+        </div>
+      </div>
+      <div class="side-block">
+        <h4><span class="lang-ko">확장 기능 (실험 단계)</span><span class="lang-en">Extensions (experimental)</span></h4>
+        <div class="chip-row">
+          <span class="chip">Hosted API v0</span><span class="chip">Pricing Hypothesis</span><span class="chip">Share Badge</span><span class="chip">Regulation Monitor</span>
         </div>
       </div>
       <div class="side-block">
